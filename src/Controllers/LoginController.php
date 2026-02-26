@@ -15,6 +15,12 @@ class LoginController extends Controller
 {
     public function login(Request $request): RedirectResponse
     {
+        if ($request->has('intended')) {
+            session()->put('url.intended', $request->query('intended'));
+        } elseif (! session()->has('url.intended')) {
+            session()->put('url.intended', $request->headers->get('referer', '/'));
+        }
+
         return Socialite::driver(config('socialite_group.default_client'))->redirect();
     }
 

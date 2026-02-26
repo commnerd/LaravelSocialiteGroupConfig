@@ -82,6 +82,53 @@ class WorkflowTest extends PublishedTestCase
         $this->assertSame($email, $user->name);
     }
 
+    public function test_middleware_saves_intended_url_before_redirecting_to_login(): void
+    {
+        config(['socialite_group.global_login' => true]);
+
+        $response = $this->get('/dashboard');
+
+        $response->assertRedirect(route('socialite-group-config.oauth-login'));
+        $this->assertSame('http://localhost/dashboard', session('url.intended'));
+    }
+
+    public function test_middleware_saves_intended_url_with_query_string(): void
+    {
+        config(['socialite_group.global_login' => true]);
+
+        $response = $this->get('/dashboard?tab=settings');
+
+        $response->assertRedirect(route('socialite-group-config.oauth-login'));
+        $this->assertSame('http://localhost/dashboard?tab=settings', session('url.intended'));
+    }
+
+    public function test_full_flow_forwards_to_intended_route_after_callback(): void
+    {
+        config(['socialite_group.global_login' => true]);
+        $this->bindFakeOAuthUser('flow@example.com', 'Flow User');
+
+        $response = $this->get('/dashboard');
+        $response->assertRedirect(route('socialite-group-config.oauth-login'));
+
+        session()->put('url.intended', 'http://localhost/dashboard');
+
+        $response = $this->get(route('socialite-group-config.oauth-callback'));
+
+        $response->assertRedirect('/dashboard');
+    }
+
+    public function test_login_saves_intended_from_query_param_then_callback_forwards(): void
+    {
+        $this->bindFakeOAuthUser('query@example.com', 'Query User');
+
+        $this->get(route('socialite-group-config.oauth-login', ['intended' => '/profile']));
+        $this->assertSame('/profile', session('url.intended'), 'Login should save intended from query param.');
+
+        $response = $this->get(route('socialite-group-config.oauth-callback'));
+
+        $response->assertRedirect('/profile');
+    }
+
     protected function bindFakeOAuthUser(string $email, ?string $name): void
     {
         $this->app->bind('socialite_group.oauth_user_resolver', function () use ($email, $name) {
