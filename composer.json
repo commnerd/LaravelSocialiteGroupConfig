@@ -1,16 +1,16 @@
 {
-    "name": "commnerd/laravel-passport-group-config",
+    "name": "commnerd/laravel-socialite-group-config",
     "description": "A package to auto-manage groups' registration and authentication",
     "type": "library",
     "require": {
-        "laravel/passport": "^13.5"
+        "laravel/socialite": "^5.15"
     },
     "require-dev": {
         "orchestra/testbench": "^10.9"
     },
     "autoload": {
         "psr-4": {
-            "Commnerd\\LaravelPassportGroupConfig\\": "src/"
+            "Commnerd\\LaravelSocialiteGroupConfig\\": "src/"
         }
     },
     "autoload-dev": {
@@ -49,7 +49,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Commnerd\\LaravelPassportGroupConfig\\ServiceProvider"
+                "Commnerd\\LaravelSocialiteGroupConfig\\ServiceProvider"
             ]
         }
     }

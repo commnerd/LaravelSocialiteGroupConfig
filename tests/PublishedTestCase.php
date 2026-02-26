@@ -10,7 +10,7 @@ class PublishedTestCase extends TestCase
     {
         parent::setUp();
         Artisan::call('vendor:publish', [
-            '--provider' => \Commnerd\LaravelPassportGroupConfig\ServiceProvider::class,
+            '--provider' => \Commnerd\LaravelSocialiteGroupConfig\ServiceProvider::class,
             '--force' => true,
         ]);
     }
@@ -18,6 +18,6 @@ class PublishedTestCase extends TestCase
     public function tearDown(): void
     {
         parent::tearDown();
-        unlink(config_path('passport_group.php'));
+        unlink(config_path('socialite_group.php'));
     }
 }

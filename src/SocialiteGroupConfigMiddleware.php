@@ -1,18 +1,18 @@
 <?php
 
-namespace Commnerd\LaravelPassportGroupConfig;
+namespace Commnerd\LaravelSocialiteGroupConfig;
 
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class PassportGroupConfigMiddleware
+class SocialiteGroupConfigMiddleware
 {
     public function handle(Request $request, Closure $next)
     {
-        if (config('passport_group.global_login')) {
+        if (config('socialite_group.global_login')) {
             if (! Auth::check()) {
-                return redirect()->route('login');
+                return redirect()->route('socialite-group-config.oauth-login');
             }
         }
 

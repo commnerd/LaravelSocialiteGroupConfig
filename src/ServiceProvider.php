@@ -1,6 +1,6 @@
 <?php
 
-namespace Commnerd\LaravelPassportGroupConfig;
+namespace Commnerd\LaravelSocialiteGroupConfig;
 
 use Illuminate\Support\ServiceProvider as BaseServiceProvider;
 
@@ -11,21 +11,34 @@ class ServiceProvider extends BaseServiceProvider
      */
     public function boot(): void
     {
-        $this->publishes([
-            __DIR__.'/passport_group.php' => config_path('passport_group.php'),
-        ], 'passport_group-config');
-
         $router = $this->app->make(\Illuminate\Routing\Router::class);
-        $router->aliasMiddleware('passport_group', PassportGroupConfigMiddleware::class);
 
         $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
-        $kernel->pushMiddleware(PassportGroupConfigMiddleware::class);
+        $kernel->pushMiddleware(SocialiteGroupConfigMiddleware::class);
+
+        $this->loadRoutesFrom(__DIR__.'/routes/web.php');
+
+        $this->publishes([
+            __DIR__.'/config/socialite_group.php' => config_path('socialite_group.php'),
+        ], 'socialite_group-config');
     }
 
     public function register(): void
     {
-        $this->app->singleton(PassportGroupConfig::class, function ($app) {
-            return new PassportGroupConfig();
+        $this->app->singleton(SocialiteGroupConfig::class, function ($app) {
+            return new SocialiteGroupConfig();
+        });
+
+        $this->app->bind('socialite_group.oauth_user_resolver', function ($app) {
+            if (! class_exists(\Laravel\Socialite\Facades\Socialite::class)) {
+                throw new \RuntimeException('The laravel/socialite package is required for OAuth login.');
+            }
+
+            return function () use ($app) {
+                return \Laravel\Socialite\Facades\Socialite::driver(
+                    config('socialite_group.default_client')
+                )->user();
+            };
         });
     }
 }

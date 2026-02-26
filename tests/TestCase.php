@@ -2,7 +2,7 @@
 
 namespace Tests;
 
-use Commnerd\LaravelPassportGroupConfig\ServiceProvider;
+use Commnerd\LaravelSocialiteGroupConfig\ServiceProvider;
 use Orchestra\Testbench\Concerns\WithWorkbench;
 use Orchestra\Testbench\TestCase as BaseTestCase;
 
