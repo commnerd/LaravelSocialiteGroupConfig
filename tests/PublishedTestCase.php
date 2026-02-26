@@ -3,9 +3,8 @@
 namespace Tests;
 
 use Illuminate\Support\Facades\Artisan;
-use Orchestra\Testbench\TestCase as BaseTestCase;
 
-class PublishedTestCase extends BaseTestCase
+class PublishedTestCase extends TestCase
 {
     public function setUp(): void
     {

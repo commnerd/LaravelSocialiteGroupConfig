@@ -14,6 +14,12 @@ class ServiceProvider extends BaseServiceProvider
         $this->publishes([
             __DIR__.'/passport_group.php' => config_path('passport_group.php'),
         ], 'passport_group-config');
+
+        $router = $this->app->make(\Illuminate\Routing\Router::class);
+        $router->aliasMiddleware('passport_group', PassportGroupConfigMiddleware::class);
+
+        $kernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $kernel->pushMiddleware(PassportGroupConfigMiddleware::class);
     }
 
     public function register(): void
