@@ -20,7 +20,7 @@ class ServiceProvider extends BaseServiceProvider
 
         $this->publishes([
             __DIR__.'/config/socialite_group.php' => config_path('socialite_group.php'),
-        ], 'socialite_group-config');
+        ], 'socialite-group-config');
     }
 
     public function register(): void
