@@ -45,5 +45,12 @@
             "@build",
             "@php vendor/bin/testbench serve --ansi"
         ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Commnerd\\LaravelPassportGroupConfig\\ServiceProvider"
+            ]
+        }
     }
 }
